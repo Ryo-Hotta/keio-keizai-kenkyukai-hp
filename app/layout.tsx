@@ -1,11 +1,10 @@
 import type { Metadata } from 'next'
-import { Noto_Serif_JP, Noto_Sans_JP, Inter, Geist } from 'next/font/google'
+import { Noto_Serif_JP, Noto_Sans_JP, Inter } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import { cn } from "@/lib/utils";
-
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+import { siteConfig } from '@/data/siteConfig'
 
 const notoSerifJP = Noto_Serif_JP({
   variable: '--font-noto-serif-jp',
@@ -29,8 +28,24 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: '慶應経済研究会 | Keio University Economics and Business Lab',
   description: '起業・ビジネスを志す慶應生のための審査制サークル',
+  openGraph: {
+    title: siteConfig.name,
+    description: siteConfig.description,
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    locale: 'ja_JP',
+    type: 'website',
+    images: [{ url: siteConfig.seo.ogImage, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteConfig.name,
+    description: siteConfig.description,
+    images: [siteConfig.seo.ogImage],
+  },
 }
 
 export default function RootLayout({
@@ -41,7 +56,7 @@ export default function RootLayout({
   return (
     <html
       lang="ja"
-      className={cn(notoSerifJP.variable, notoSansJP.variable, inter.variable, "font-sans", geist.variable)}
+      className={cn(notoSerifJP.variable, notoSansJP.variable, inter.variable, "font-sans")}
     >
       <body className="bg-keio-navy-900 text-keio-ink-100 min-h-full flex flex-col">
         <Header />
